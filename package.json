@@ -1,0 +1,31 @@
+{
+  "name": "@meetopenbot/jules",
+  "version": "0.0.1",
+  "type": "module",
+  "description": "Jules agent plugin for OpenBot",
+  "main": "./dist/index.js",
+  "publishConfig": {
+    "access": "public"
+  },
+  "exports": {
+    ".": "./dist/index.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "esbuild src/index.ts --bundle --platform=node --target=node18 --format=esm --outfile=dist/index.js",
+    "prepublishOnly": "npm run build"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.1",
+    "esbuild": "^0.21.0"
+  },
+  "dependencies": {
+    "@google/jules-sdk": "^0.2.0",
+    "@meetopenbot/plugin-sdk": "^0.1.1"
+  }
+}
